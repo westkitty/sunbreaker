@@ -14,3 +14,14 @@ jobs:
           persist-credentials: false
       - name: Run validation tests
         run: python3 -m unittest discover -s tests -v
+      - name: Check generated index.html matches src/
+        run: python3 tools/build.py --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Browser feature checks (headless Chrome, network disabled)
+        run: node tools/features.mjs index.html
+      - name: Full-campaign pilot playtest (campaign and Blackout)
+        run: |
+          node tools/playtest.mjs index.html campaign
+          node tools/playtest.mjs index.html blackout

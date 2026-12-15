@@ -23,7 +23,7 @@ export async function launch({ width = 1280, height = 800, mobile = false } = {}
     "--autoplay-policy=no-user-gesture-required", "--allow-file-access-from-files",
     "--host-resolver-rules=MAP * ~NOTFOUND", "--window-size=" + width + "," + height,
   ];
-  if (process.getuid && process.getuid() === 0) args.push("--no-sandbox");
+  if ((process.getuid && process.getuid() === 0) || process.env.CI) args.push("--no-sandbox");
   const proc = spawn(chromePath(), [...args, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   let port = null;
   for (let i = 0; i < 200 && !port; i++) {

@@ -1,7 +1,7 @@
 # Sunbreaker project state
 
-- Current edition: **Corona**, based on Aurora.
-- The playable, self-contained distribution is the repository's root `index.html`.
-- The existing GitHub Pages workflow and repository settings are unchanged by this release.
-- The original template CSS and JavaScript are retained for compatibility with the existing deployment file list. Neither is used by the game.
-- Physical Android hardware and the full range of browser fullscreen policies are not covered by this release's browser tests.
+- Current edition: **Corona · Dead Channel upgrade** (ruleset `dc2`, save schema 2).
+- The playable, self-contained distribution is still the repository's root `index.html`. It's now generated from `src/` with `python3 tools/build.py`; `--check` confirms the two agree.
+- The GitHub Pages workflow is unchanged. The validate workflow adds the build check, browser feature checks and the full-campaign pilot playtest.
+- The original template CSS and JavaScript (`app.js`, `styles.css`) are kept for the existing deployment file list. The game doesn't use them.
+- Not covered by automated checks: real phones, real gamepads, audible music, and game feel. See [docs/UPGRADE_LEDGER.md](docs/UPGRADE_LEDGER.md).

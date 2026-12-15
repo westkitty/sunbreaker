@@ -54,3 +54,4 @@ if (outPath) { mkdirSync(resolve(outPath, ".."), { recursive: true }); writeFile
 for (const r of results) console.log(r.id, r.name, r.result, "gate@" + r.reachedGate, "phases", JSON.stringify(r.phases), "nudges", r.nudges, JSON.stringify(r.nudgeAt||[]), "pits", r.pits, r.errs?.length ? "ERR " + r.errs[0] : "", r.px ?? "", r.bossHp ?? "");
 console.log("pageErrors", page.errors.length, page.errors.slice(0, 3).join("\n"));
 await page.close();
+process.exit(results.every(r => r.result === "win") && page.errors.length === 0 ? 0 : 1);
