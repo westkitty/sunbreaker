@@ -23,7 +23,7 @@ const DISTRICTS=[
  ["r",200,0],["m","Overclock assembly line"],["e",160,"P"],["g",40],["r",200,0,{carry:.85}],["e",120,"W"],["g",44],["r",180,1,{carry:-.55}],["p",60,40,50],["e",90,"P"],["sec"],["g",42],["r",210,1,{carry:.85}],["cp"],["e",120,"I"],
  ["mr","Express overpass",[2,0,9,15],30,[["p",30,64,80],["p",140,64,90,{mv:[30,0,180]}],["p",260,66,70]],{reward:"energy"}],
  ["g",46],["r",160,0,{carry:-.55}],["e",80,"S"],["g",40,{m:"rail"}],["r",200,1,{carry:.85}],["c",90,40,"heart",{need:"oxcache"}],["sec"],["g",44],["r",170,0],["e",70,"P"],["e",130,"W"],["g",40],["r",140,1,{carry:.85}]]},
-/*3 Zero-G Undertow — low-gravity bays, wide hooked gaps, drifting platforms*/ {sig:"Low-gravity bays with wide hooked gaps and drifting docks; aerial momentum.",items:[
+/*3 Zero-G Undertow — low-gravity bays, wide hooked gaps, drifting platforms*/ {lowg:1,sig:"Low-gravity bays with wide hooked gaps and drifting docks; aerial momentum.",items:[
  ["r",190,0],["m","Capstan dry dock"],["e",140,"F"],["g",48],["k",-24,70],["r",110,1],["z",-10,140,"lowg"],["g",48],["k",-24,74],["r",120,1],["e",50,"I"],["p",20,46,40,{mv:[0,14,200]}],["sec"],["g",48],["k",-24,70],["r",140,0],["cp"],["z",20,180,"water",{lv:22,t:"flood",drop:"drain"}],["e",70,"W"],
  ["mr","Hook gallery",[3,9,0],40,[["k",40,96],["p",110,74,50],["k",190,100],["p",250,70,60]],{reward:"heart"}],
  ["g",46],["k",-23,72],["r",120,2],["c",40,64,"energy",{need:"prismcache"}],["g",44],["r",120,1],["e",60,"P"],["sec"],["g",48],["k",-24,70],["p",-34,30,26,{need:"dock"}],["r",130,0],["e",70,"T"],["g",44],["r",130,1],["e",60,"I"]]},
@@ -47,7 +47,7 @@ const DISTRICTS=[
  ["r",190,0],["m","Glassfruit kiln"],["e",140,"X"],["g",38],["r",130,0],["h",20,"vent",{p:130,on:30,t:"ember"}],["h",80,"vent",{p:130,on:30,off:44,t:"ember"}],["p",40,44,50],["g",40],["r",120,1],["e",70,"H"],["sec"],["g",36],["r",140,1],["cp"],["e",80,"X"],
  ["mr","Canopy walk",[8,0,9,3],30,[["p",30,64,50],["p",110,72,40],["p",170,66,70]],{reward:"energy"}],
  ["g",40],["r",130,0],["h",20,"vent",{p:120,on:30,t:"ember"}],["h",60,"vent",{p:120,on:30,off:40,t:"ember"}],["h",100,"vent",{p:120,on:30,off:80,t:"ember"}],["g",38],["r",120,1],["e",60,"R"],["sec"],["g",40],["r",140,0],["e",70,"X"],["g",36],["r",130,1]]},
-/*9 The Undertaker's Moon — lunar low gravity, long drifting jumps, memorial towers*/ {sig:"Lunar low gravity with long drifting jumps between memorial towers.",items:[
+/*9 The Undertaker's Moon — lunar low gravity, long drifting jumps, memorial towers*/ {lowg:1,sig:"Lunar low gravity with long drifting jumps between memorial towers.",items:[
  ["r",190,0],["m","Lunar array towers"],["e",140,"F"],["g",48],["r",100,2],["g",48],["r",100,1],["e",40,"I"],["g",48,{m:"moon"}],["r",130,3],["sec"],["g",48],["r",130,1],["cp"],["z",10,120,"water",{lv:18,t:"flood",drop:"drain"}],["e",80,"W"],
  ["mr","Memorial spires",[9,3,0],30,[["p",30,70,40],["p",100,84,40],["p",170,76,60]],{reward:"heart"}],
  ["g",48],["r",120,2],["e",60,"I"],["g",48],["r",120,0],["s",40,{need:"moonpad"}],["sec"],["g",48],["r",140,2],["e",60,"R"],["g",44],["r",130,0]]},
@@ -171,6 +171,7 @@ function buildLevel(s,opt={}){
   const gi=gaps.indexOf(gp);if(gi===2||gi===6)routes.push({x:gp.x+gp.w/2-10,y:high-94,kind:s.weak});}
  if(!mid)mid=ford[Math.floor(ford.length/2)].x+14;
  const gate=x+30;
+ if(src.lowg)zones.push({kind:"lowg",phys:"lowg",x:-40,w:gate+40,top:0,bottom:floor+90,force:0,wide:true});
  for(const [dx,w,br] of ARENA_FLOOR)ford.push({x:x+dx,y:floor,w,h:90,arena:true,breakable:!!br});
  const sig=fnv(sigParts.join(";")+"|"+[...R.tags].sort().join(",")+"|"+[...R.calm].sort().join(","));
  return {ford,platforms,props,drops,routes,enemy,gate,end:gate+258,w:gate+270,mid,hazards,zones,springs,landmarks,sectors,mastery,gaps,sig,restore:R,arena:null,blackout};
@@ -184,7 +185,9 @@ function validateLevel(L,low=false){
  for(let i=0;i+1<runs.length;i++){const a=runs[i],b=runs[i+1];const gap=b.x-(a.x+a.w), rise=a.y-b.y;
   const bridge=L.platforms.some(pl=>!pl.mv&&!pl.bl&&!pl.restored&&!pl.route&&pl.x<b.x&&pl.x+pl.w>a.x+a.w&&a.y-pl.y<=JUMP.rise&&pl.y-b.y<=JUMP.rise);
   const limit=rise<=0?JUMP.flat:rise<=12?JUMP.up1:rise<=24?JUMP.up2:rise<=36?JUMP.up3:-1;
-  const lim=low?limit*1.5:limit;
+  const hook=L.props.some(q=>q.hook&&q.x>a.x+a.w-30&&q.x<b.x+30);
+  const lowg=L.zones.some(z=>z.phys==="lowg"&&z.x<=a.x+a.w&&z.x+z.w>=b.x);
+  const lim=(low?limit*1.5:limit)*(lowg?1.6:1)+(hook?40:0);
   if(gap>lim&&!bridge)errs.push("gap "+i+" w="+gap+" rise="+rise);
   if(gap<=0&&rise>JUMP.rise&&!bridge)errs.push("wall "+i+" rise="+rise);}
  if(L.gate<=runs[runs.length-1].x)errs.push("gate before last run");

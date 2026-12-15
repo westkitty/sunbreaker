@@ -1,0 +1,409 @@
+{
+ "kind": "campaign",
+ "file": "/workspace/sunbreaker-upgrade/repo/index.html",
+ "results": [
+  {
+   "id": 0,
+   "name": "Sunbreaker",
+   "kind": "campaign",
+   "sig": "1of28g7",
+   "gate": 1634,
+   "reachedGate": 1104,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1535,
+   "result": "win",
+   "errs": [],
+   "pits": 2,
+   "_f": 0
+  },
+  {
+   "id": 1,
+   "name": "Ricochet Saint",
+   "kind": "campaign",
+   "sig": "1wmlerg",
+   "gate": 1656,
+   "reachedGate": 654,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1338,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 2,
+   "name": "Redline Relay",
+   "kind": "campaign",
+   "sig": "myp5lg",
+   "gate": 1786,
+   "reachedGate": 903,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1438,
+   "result": "win",
+   "errs": [],
+   "pits": 1,
+   "_f": 0
+  },
+  {
+   "id": 3,
+   "name": "Zero-G Undertow",
+   "kind": "campaign",
+   "sig": "6ylzc",
+   "gate": 1416,
+   "reachedGate": 567,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1402,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 4,
+   "name": "Rivet Raptor",
+   "kind": "campaign",
+   "sig": "1wkrgd0",
+   "gate": 1512,
+   "reachedGate": 598,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1093,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 5,
+   "name": "The Last Saturation",
+   "kind": "campaign",
+   "sig": "s0djh",
+   "gate": 1426,
+   "reachedGate": 852,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1517,
+   "result": "win",
+   "errs": [],
+   "pits": 3,
+   "_f": 0
+  },
+  {
+   "id": 6,
+   "name": "Dead Letter Express",
+   "kind": "campaign",
+   "sig": "1ac1he8",
+   "gate": 1458,
+   "reachedGate": 668,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1072,
+   "result": "win",
+   "errs": [],
+   "pits": 1,
+   "_f": 0
+  },
+  {
+   "id": 7,
+   "name": "Choir of Steel",
+   "kind": "campaign",
+   "sig": "1xdk6hu",
+   "gate": 1384,
+   "reachedGate": 579,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1236,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 8,
+   "name": "Cinder Orchard",
+   "kind": "campaign",
+   "sig": "15v4t0g",
+   "gate": 1398,
+   "reachedGate": 571,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1069,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 9,
+   "name": "The Undertaker’s Moon",
+   "kind": "campaign",
+   "sig": "60hqgv",
+   "gate": 1570,
+   "reachedGate": 707,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1402,
+   "result": "win",
+   "errs": [],
+   "pits": 1,
+   "_f": 0
+  },
+  {
+   "id": 10,
+   "name": "Tidebreaker 99",
+   "kind": "campaign",
+   "sig": "1olwxtq",
+   "gate": 1494,
+   "reachedGate": 637,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1173,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 11,
+   "name": "Chrome Molt",
+   "kind": "campaign",
+   "sig": "8bk7om",
+   "gate": 1428,
+   "reachedGate": 623,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1058,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 12,
+   "name": "Wreck Choreographer",
+   "kind": "campaign",
+   "sig": "fvtrs9",
+   "gate": 1422,
+   "reachedGate": 536,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1880,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 13,
+   "name": "Exit Wound Arcade",
+   "kind": "campaign",
+   "sig": "1tcnw7s",
+   "gate": 1388,
+   "reachedGate": 1484,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1972,
+   "result": "win",
+   "errs": [],
+   "pits": 10,
+   "_f": 0
+  },
+  {
+   "id": 14,
+   "name": "Hailstorm Union",
+   "kind": "campaign",
+   "sig": "m11v7y",
+   "gate": 1420,
+   "reachedGate": 567,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1625,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 15,
+   "name": "Vermin Voltage",
+   "kind": "campaign",
+   "sig": "uikick",
+   "gate": 1454,
+   "reachedGate": 577,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1114,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 16,
+   "name": "The City Beneath the Jump",
+   "kind": "campaign",
+   "sig": "12erleb",
+   "gate": 1462,
+   "reachedGate": 593,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1173,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 17,
+   "name": "One More Spark",
+   "kind": "campaign",
+   "sig": "1cpkusg",
+   "gate": 1396,
+   "reachedGate": 684,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 0,
+   "ticks": 1410,
+   "result": "win",
+   "errs": [],
+   "pits": 1,
+   "_f": 0
+  },
+  {
+   "id": 18,
+   "name": "Carnival of Collisions",
+   "kind": "campaign",
+   "sig": "ca32nw",
+   "gate": 1420,
+   "reachedGate": 1870,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1
+   ],
+   "nudges": 1,
+   "ticks": 2325,
+   "result": "win",
+   "errs": [],
+   "pits": 8,
+   "_f": 0
+  },
+  {
+   "id": 19,
+   "name": "Signalbreaker: Dead Channel",
+   "kind": "campaign",
+   "sig": "1rwmit5",
+   "gate": 1418,
+   "reachedGate": 549,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1972,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 20,
+   "name": "The Final Relay",
+   "kind": "campaign",
+   "sig": "kuprf6",
+   "gate": 1582,
+   "reachedGate": 637,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "nudges": 0,
+   "ticks": 2266,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  }
+ ],
+ "pageErrors": []
+}
