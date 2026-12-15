@@ -1,0 +1,353 @@
+{
+ "file": "/workspace/sunbreaker-upgrade/repo/index.html",
+ "results": [
+  {
+   "name": "P20 save migration keeps v1 clears/best/power and adds schema 2",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "schema": 2,
+    "best": {
+     "0": 4321,
+     "1": 5000
+    },
+    "legacy": {
+     "route": "corona-1",
+     "note": "Corona-route times. Not comparable with Dead Channel routes.",
+     "migrated": true
+    }
+   }
+  },
+  {
+   "name": "P20 v1 ghost key left byte-identical",
+   "ok": true,
+   "detail": {
+    "ok": true
+   }
+  },
+  {
+   "name": "Boot: title shown, no errors, test API present",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "mode": "title"
+   }
+  },
+  {
+   "name": "P01 every district passes the jump-envelope validator (campaign + blackout)",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "bad": []
+   }
+  },
+  {
+   "name": "P01 districts are distinct (unique route signatures and mechanic mix)",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "sigs": 21,
+    "mixes": 19
+   }
+  },
+  {
+   "name": "P02 restoration graph: clears change later districts' geometry or calm hazards",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "changed": 19,
+    "edges": 20,
+    "det": [
+     "1:1",
+     "2:2",
+     "3:3",
+     "4:2",
+     "5:1",
+     "6:3",
+     "7:2",
+     "8:2",
+     "9:3",
+     "10:1",
+     "11:2",
+     "12:2",
+     "13:2",
+     "14:2",
+     "15:3",
+     "16:3",
+     "17:3",
+     "18:2",
+     "19:2"
+    ]
+   }
+  },
+  {
+   "name": "P03 enemy families: 10 families defined, each used by at least one district",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "families": [
+     "W",
+     "H",
+     "F",
+     "T",
+     "S",
+     "P",
+     "I",
+     "R",
+     "A",
+     "X",
+     "D",
+     "E",
+     "B"
+    ],
+    "used": [
+     "W",
+     "S",
+     "X",
+     "T",
+     "P",
+     "F",
+     "R",
+     "I",
+     "H",
+     "A"
+    ]
+   }
+  },
+  {
+   "name": "P04 bosses: every boss has >=2 phases, finale has 4",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "n": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "name": "P05 synergies: 9 defined with distinct pairs",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "ks": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   }
+  },
+  {
+   "name": "P06/P07 power wheel pauses the sim and favourites persist",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "m": "wheel",
+    "frozen": true,
+    "fav": 2,
+    "stored": 2,
+    "after": "play"
+   }
+  },
+  {
+   "name": "P07 gamepad mock: A jumps, digital right moves",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "jumped": true,
+    "moved": true
+   }
+  },
+  {
+   "name": "P08 settings dialog renders and persists a change",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "controls": 31
+   }
+  },
+  {
+   "name": "P08 low-stimulation mode forces lite rendering",
+   "ok": true,
+   "detail": {
+    "ok": true
+   }
+  },
+  {
+   "name": "P09 music: 21 district themes, score runs in every district without errors",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "themes": 21,
+    "err": null
+   }
+  },
+  {
+   "name": "P10 campaign clear records rank, splits and mastery",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "mode": "win",
+    "ms": [
+     "campaign|dc2|1xueu9t|a0|retried"
+    ]
+   }
+  },
+  {
+   "name": "P11 rehearsal clears do not touch campaign progress",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "before": "{\"0\":true,\"1\":true,\"2\":true,\"3\":true,\"4\":true,\"5\":true,\"6\":true,\"7\":true,\"8\":true,\"10\":true,\"11\":true,\"12\":true,\"13\":true,\"14\":true,\"15\":true,\"16\":true,\"17\":true,\"18\":true,\"19\":true}",
+    "after": "{\"0\":true,\"1\":true,\"2\":true,\"3\":true,\"4\":true,\"5\":true,\"6\":true,\"7\":true,\"8\":true,\"10\":true,\"11\":true,\"12\":true,\"13\":true,\"14\":true,\"15\":true,\"16\":true,\"17\":true,\"18\":true,\"19\":true}"
+   }
+  },
+  {
+   "name": "P12 Signal Laboratory: enter, reset, exit; campaign save untouched",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "k": "lab",
+    "m": "play",
+    "reset": true,
+    "same": true,
+    "after": "campaign"
+   }
+  },
+  {
+   "name": "P13 Boss Rush: 3-round run completes and stores a record separately",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "rounds": 3,
+    "seen": [
+     "ROUND 1 CLEARED",
+     "ROUND 2 CLEARED",
+     "FREQUENCY HELD"
+    ],
+    "rec": "{\"schema\":1,\"records\":{\"dc2|0-1-2|a0\":{\"ticks\":3,\"rounds\":3,\"hp\":6}}}"
+   }
+  },
+  {
+   "name": "P14 Blackout: unlocked by finale, remixed signatures, separate save",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "k": "blackout",
+    "sb": "1eizlpe",
+    "sc": "12gsots",
+    "stored": false
+   }
+  },
+  {
+   "name": "P15 regional map: 21 nodes, selected district draws its restoration links, inspector",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "nodes": 21,
+    "links": 3,
+    "grid": 21
+   }
+  },
+  {
+   "name": "P16 archive: 7 tabs and unlocked entries",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "tabs": 7,
+    "txt": 5325
+   }
+  },
+  {
+   "name": "P17 finale: 4-stage boss, ending sequence reachable",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "ph": 4,
+    "mode": "win"
+   }
+  },
+  {
+   "name": "P18 feedback: hit/crit/defeat/hurt bursts emitted",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "n": 3
+   }
+  },
+  {
+   "name": "P19 progress backup v2 round-trips and rejects junk without changes",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "len": 1381,
+    "threw": false,
+    "same": true,
+    "ok2": true
+   }
+  },
+  {
+   "name": "P20 ghosts v2 written under route-signature keys; v1 key untouched",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "keys": [
+     "12gsots|0:0"
+    ]
+   }
+  },
+  {
+   "name": "Offline: no network requests beyond the file itself",
+   "ok": true,
+   "detail": {
+    "external": []
+   }
+  },
+  {
+   "name": "No uncaught page errors during feature run",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "P08 mobile 390x844: no horizontal overflow; touch controls >=44px incl. Wheel",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "sw": 390,
+    "iw": 390,
+    "small": [],
+    "n": 8
+   }
+  },
+  {
+   "name": "Mobile: no uncaught errors",
+   "ok": true,
+   "detail": []
+  }
+ ]
+}

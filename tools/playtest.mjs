@@ -13,8 +13,8 @@ const probe = String.raw`((KIND)=>{
  save.assist=true;save.clears={};
  const res=[];
  for(let id=0;id<21;id++){
-  if(id===20){for(let i=0;i<20;i++)save.clears[i]=save.clears[i]||1;}
-  if(KIND==="blackout"){setBlackout(true);blackoutSave.clears={};for(let i=0;i<20;i++)blackoutSave.clears[i]=1;}
+  if(id===20){for(let i=0;i<20;i++)save.clears[i]=true;}
+  if(KIND==="blackout"){for(let i=0;i<21;i++)save.clears[i]=true;setBlackout(true);blackoutSave.clears={};for(let i=0;i<20;i++)blackoutSave.clears[i]=true;}
   else {RUN.kind="campaign";}
   keys.clear();start(id);
   if(mode!=="play"){res.push({id,err:"did not start",mode});continue;}
