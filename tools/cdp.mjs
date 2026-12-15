@@ -25,13 +25,14 @@ export async function launch({ width = 1280, height = 800, mobile = false } = {}
   ];
   if ((process.getuid && process.getuid() === 0) || process.env.CI) args.push("--no-sandbox");
   const proc = spawn(chromePath(), [...args, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-  let port = null;
-  for (let i = 0; i < 200 && !port; i++) {
+  let port = null, errText = "";
+  proc.stderr.on("data", (b) => { if (errText.length < 4000) errText += b; });
+  for (let i = 0; i < 600 && !port; i++) {
     await sleep(50);
     const f = join(dir, "DevToolsActivePort");
     if (existsSync(f)) port = Number(readFileSync(f, "utf8").split("\n")[0]);
   }
-  if (!port) { proc.kill("SIGKILL"); throw new Error("Chrome did not start"); }
+  if (!port) { proc.kill("SIGKILL"); throw new Error("Chrome did not start: " + errText.slice(-1500)); }
   const list = await (await fetch("http://127.0.0.1:" + port + "/json/list")).json();
   const target = list.find((t) => t.type === "page");
   const ws = new WebSocket(target.webSocketDebuggerUrl);
