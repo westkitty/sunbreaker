@@ -1,0 +1,6 @@
+let a=null,nextNote=0,beat=0;
+const scale=[0,3,5,7,10,12,10,7,0,2,5,7,8,12,8,7], bass=[0,0,0,0,3,3,5,5,0,0,0,0,8,8,7,7];
+function soundStart(){if(!save.audio)return;try{if(!a){a=new AudioContext();nextNote=a.currentTime+.06}if(a.state==="suspended")a.resume().catch(()=>{})}catch{}}
+function tone(hz,len=.09,kind="square",vol=.03,when,tail=0){if(!a||!save.audio||a.state!=="running")return;let t=when??a.currentTime,o=a.createOscillator(),m=a.createGain();o.type=kind;o.frequency.setValueAtTime(hz,t);if(tail)o.frequency.exponentialRampToValueAtTime(tail,t+len);m.gain.setValueAtTime(.0001,t);m.gain.exponentialRampToValueAtTime(vol,t+.008);m.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(m).connect(a.destination);o.start(t);o.stop(t+len+.01)}
+function score(){if(!a||!save.audio||a.state!=="running"||mode!=="play")return; if(nextNote<a.currentTime-.08)nextNote=a.currentTime+.04;
+while(nextNote<a.currentTime+.11){let i=beat++%16,root=55*Math.pow(2,(d.id%7)/12);tone(root*2**(bass[i]/12),.13,"triangle",.033,nextNote);if(i%4!==3||boss.active)tone(root*4*2**(scale[(i+(d.mode%4)*2)%16]/12),.078,"square",.010,nextNote);if(i%4===0)tone(105,.08,"sine",.055,nextNote,42);if(i%2===1)tone(1040,.028,"triangle",.012,nextNote,570);nextNote+=boss.active?.112:.139;}}

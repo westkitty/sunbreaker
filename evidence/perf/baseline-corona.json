@@ -1,0 +1,32 @@
+{
+ "label": "baseline-corona",
+ "file": "/workspace/sunbreaker-upgrade/repo/index.html",
+ "chrome": "headless",
+ "viewport": "1280x800",
+ "quality": "auto",
+ "startupLoadEventMs": 56,
+ "wallToLoadMs": 281,
+ "traversal": {
+  "median": 0.2,
+  "p95": 0.5,
+  "p99": 19.4,
+  "max": 25.4,
+  "n": 1200
+ },
+ "boss": {
+  "median": 0.3,
+  "p95": 0.7,
+  "p99": 33.1,
+  "max": 40,
+  "n": 1200
+ },
+ "restart": {
+  "median": 7.9,
+  "p95": 23.2,
+  "p99": 41.6,
+  "max": 41.6,
+  "n": 60
+ },
+ "heap": 9766,
+ "errors": []
+}
