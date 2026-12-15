@@ -1,0 +1,13 @@
+test_page_landmark_and_viewport (test_template.SunbreakerTests.test_page_landmark_and_viewport) ... ok
+test_pages_actions_and_permissions (test_template.SunbreakerTests.test_pages_actions_and_permissions) ... ok
+test_pages_default_branch_gate (test_template.SunbreakerTests.test_pages_default_branch_gate) ... ok
+test_playfield_and_display_controls (test_template.SunbreakerTests.test_playfield_and_display_controls) ... ok
+test_required_directories (test_template.SunbreakerTests.test_required_directories) ... ok
+test_required_files (test_template.SunbreakerTests.test_required_files) ... ok
+test_single_file_distribution (test_template.SunbreakerTests.test_single_file_distribution) ... ok
+test_yaml_syntax_when_parser_available (test_template.SunbreakerTests.test_yaml_syntax_when_parser_available) ... skipped 'YAML syntax: optional Ruby/Psych parser unavailable'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.010s
+
+OK (skipped=1)

@@ -1,0 +1,430 @@
+{
+ "kind": "blackout",
+ "file": "/workspace/sunbreaker-upgrade/repo/index.html",
+ "results": [
+  {
+   "id": 0,
+   "name": "Sunbreaker",
+   "kind": "blackout",
+   "sig": "bd0n03",
+   "gate": 1634,
+   "reachedGate": 1052,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1424,
+   "result": "win",
+   "errs": [],
+   "pits": 2,
+   "_f": 0
+  },
+  {
+   "id": 1,
+   "name": "Ricochet Saint",
+   "kind": "blackout",
+   "sig": "1he110j",
+   "gate": 1656,
+   "reachedGate": 668,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1972,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 2,
+   "name": "Redline Relay",
+   "kind": "blackout",
+   "sig": "1vlvo1o",
+   "gate": 1786,
+   "reachedGate": 903,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1609,
+   "result": "win",
+   "errs": [],
+   "pits": 1,
+   "_f": 0
+  },
+  {
+   "id": 3,
+   "name": "Zero-G Undertow",
+   "kind": "blackout",
+   "sig": "8e0w02",
+   "gate": 1416,
+   "reachedGate": 535,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1155,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 4,
+   "name": "Rivet Raptor",
+   "kind": "blackout",
+   "sig": "bpbwwy",
+   "gate": 1512,
+   "reachedGate": 599,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1236,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 5,
+   "name": "The Last Saturation",
+   "kind": "blackout",
+   "sig": "1nry54j",
+   "gate": 1426,
+   "reachedGate": 837,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1347,
+   "result": "win",
+   "errs": [],
+   "pits": 3,
+   "_f": 0
+  },
+  {
+   "id": 6,
+   "name": "Dead Letter Express",
+   "kind": "blackout",
+   "sig": "pzefe0",
+   "gate": 1458,
+   "reachedGate": 1480,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1972,
+   "result": "win",
+   "errs": [],
+   "pits": 3,
+   "_f": 0
+  },
+  {
+   "id": 7,
+   "name": "Choir of Steel",
+   "kind": "blackout",
+   "sig": "1k5ochh",
+   "gate": 1384,
+   "reachedGate": 536,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1704,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 8,
+   "name": "Cinder Orchard",
+   "kind": "blackout",
+   "sig": "1li8fhg",
+   "gate": 1398,
+   "reachedGate": 571,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1167,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 9,
+   "name": "The Undertaker’s Moon",
+   "kind": "blackout",
+   "sig": "ninafo",
+   "gate": 1570,
+   "reachedGate": 709,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 2216,
+   "result": "win",
+   "errs": [],
+   "pits": 1,
+   "_f": 0
+  },
+  {
+   "id": 10,
+   "name": "Tidebreaker 99",
+   "kind": "blackout",
+   "sig": "u091ok",
+   "gate": 1494,
+   "reachedGate": 620,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1171,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 11,
+   "name": "Chrome Molt",
+   "kind": "blackout",
+   "sig": "1uc3hro",
+   "gate": 1428,
+   "reachedGate": 581,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1065,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 12,
+   "name": "Wreck Choreographer",
+   "kind": "blackout",
+   "sig": "1onr4n2",
+   "gate": 1422,
+   "reachedGate": 536,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1965,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 13,
+   "name": "Exit Wound Arcade",
+   "kind": "blackout",
+   "sig": "15dz3yr",
+   "gate": 1388,
+   "reachedGate": 1455,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1988,
+   "result": "win",
+   "errs": [],
+   "pits": 10,
+   "_f": 0
+  },
+  {
+   "id": 14,
+   "name": "Hailstorm Union",
+   "kind": "blackout",
+   "sig": "19si2mc",
+   "gate": 1420,
+   "reachedGate": 580,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1367,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 15,
+   "name": "Vermin Voltage",
+   "kind": "blackout",
+   "sig": "109gj7h",
+   "gate": 1454,
+   "reachedGate": 549,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1410,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 16,
+   "name": "The City Beneath the Jump",
+   "kind": "blackout",
+   "sig": "zf3qtd",
+   "gate": 1462,
+   "reachedGate": 593,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1263,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 17,
+   "name": "One More Spark",
+   "kind": "blackout",
+   "sig": "nj7klp",
+   "gate": 1396,
+   "reachedGate": 684,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 0,
+   "ticks": 1438,
+   "result": "win",
+   "errs": [],
+   "pits": 1,
+   "_f": 0
+  },
+  {
+   "id": 18,
+   "name": "Carnival of Collisions",
+   "kind": "blackout",
+   "sig": "7vh48q",
+   "gate": 1420,
+   "reachedGate": 1855,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2
+   ],
+   "nudges": 1,
+   "ticks": 2512,
+   "result": "win",
+   "errs": [],
+   "pits": 8,
+   "_f": 0
+  },
+  {
+   "id": 19,
+   "name": "Signalbreaker: Dead Channel",
+   "kind": "blackout",
+   "sig": "qzvds2",
+   "gate": 1418,
+   "reachedGate": 549,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "nudges": 0,
+   "ticks": 1991,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  },
+  {
+   "id": 20,
+   "name": "The Final Relay",
+   "kind": "blackout",
+   "sig": "92hmp3",
+   "gate": 1582,
+   "reachedGate": 637,
+   "bossSeen": true,
+   "phases": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "nudges": 0,
+   "ticks": 2194,
+   "result": "win",
+   "errs": [],
+   "pits": 0,
+   "_f": 0
+  }
+ ],
+ "pageErrors": []
+}

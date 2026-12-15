@@ -1,0 +1,10 @@
+
+.map-controls{padding:8px 0 4px}.map-controls button{min-height:43px}
+#runmode[aria-pressed=true]{background:#283b42;border-color:#84ceb6}
+.runbar{display:flex;align-items:center;gap:9px;margin:3px 0 7px;font-size:.73rem;color:#d6c7df;min-height:1.1rem}
+.runbar strong{color:#a7ebda;font-weight:650}.runbar span::before{content:"·";padding-right:6px;color:#b493af}
+#quickpower{font-size:.72rem;color:#d7d0e8;border-color:#5d5578;}
+.result-detail{color:#a8efde!important;padding-left:9px;border-left:2px solid #a8efde}
+.backup button{color:#fff0d8;background:#29283f}
+@media(max-width:510px){.map-controls{gap:5px}.map-controls button{font-size:.69rem;padding:5px 8px}.runbar{font-size:.68rem}.runbar span{flex:1}.hud .controls{gap:4px}.hud button{padding:6px 8px}}
+@media(orientation:landscape) and (max-height:550px) and (pointer:coarse){.runbar{display:none}.screen{width:min(100%,calc((100dvh - 176px)*1.7778))}}

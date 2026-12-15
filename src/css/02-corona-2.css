@@ -1,0 +1,15 @@
+
+header .controls{justify-content:flex-end}
+header #graphics{color:#cddeea}button:disabled{cursor:not-allowed}
+.screen:focus-within{border-color:#baa6cf}
+.hud{border-color:#3d455e}
+.hud #mission{letter-spacing:.07em}
+.controls #select{border-color:#85715f}
+.screen .overlay{background:linear-gradient(104deg,#131122f5 2%,#161b2ddd 45%,#191c2d88 71%,#1d263650)}
+.splash h1{font-weight:820;line-height:.96}.splash h2{line-height:1.2;font-weight:650}
+.splash button:focus-visible{outline-color:#b7fff0}
+.grid button[data-district] em{min-height:2em}.grid button[data-district] .thumb{opacity:.83}
+.grid button[data-district]:hover:before{background:linear-gradient(90deg,#211c30 10%,#211c30d0 52%,#211c3020)}
+@media(max-width:510px){header .controls{max-width:52%;row-gap:3px}header .controls button{flex:1 1 auto}.hud{align-items:flex-start}}
+@media(orientation:landscape) and (max-height:550px) and (pointer:coarse){header .controls{max-width:unset}header .controls button{min-height:30px;} .screen{width:min(100%,calc((100dvh - 176px)*1.7778))}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .14s,border-color .14s}.grid button .thumb{transition:opacity .18s}.grid button:hover .thumb{opacity:1}}

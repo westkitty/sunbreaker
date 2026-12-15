@@ -1,0 +1,4 @@
+let a=null,nextNote=0,beat=0;
+const scale=[0,3,5,7,10,12,10,7,0,2,5,7,8,12,8,7], bass=[0,0,0,0,3,3,5,5,0,0,0,0,8,8,7,7];
+function soundStart(){if(!save.audio)return;try{if(!a){a=new AudioContext();nextNote=a.currentTime+.06;audioBuses();}applyAudio();if(a.state==="suspended")a.resume().catch(()=>{})}catch{}}
+function tone(hz,len=.09,kind="square",vol=.03,when,tail=0){if(!a||!save.audio||a.state!=="running"||voices>=VOICE_CAP)return;let t=when??a.currentTime,o=a.createOscillator(),m=a.createGain();o.type=kind;o.frequency.setValueAtTime(hz,t);if(tail)o.frequency.exponentialRampToValueAtTime(tail,t+len);m.gain.setValueAtTime(.0001,t);m.gain.exponentialRampToValueAtTime(vol,t+.008);m.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(m).connect(sfxOut());o.start(t);o.stop(t+len+.01);voices++;o.onended=()=>{voices--}}

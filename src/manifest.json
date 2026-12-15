@@ -1,0 +1,41 @@
+{
+ "template": "index.template.html",
+ "css": [
+  "css/00-corona-0.css",
+  "css/01-corona-1.css",
+  "css/02-corona-2.css",
+  "css/03-corona-3.css",
+  "css/04-corona-4.css",
+  "css/05-dead-channel.css"
+ ],
+ "js": [
+  "js/00-districts.js",
+  "js/01-input-display.js",
+  "js/02-audio.js",
+  "js/03-ui-menus.js",
+  "js/04-simulation.js",
+  "js/05-render-core.js",
+  "js/06-art-afterlight.js",
+  "js/07-encore-ghosts.js",
+  "js/08-aurora-presentation.js",
+  "js/09-loop-boot.js",
+  "js/10-runtime-save.js",
+  "js/11-levels.js",
+  "js/13-world.js",
+  "js/14-enemies.js",
+  "js/15-bosses.js",
+  "js/16-synergies.js",
+  "js/17-input.js",
+  "js/18-wheel.js",
+  "js/19-settings.js",
+  "js/20-music.js",
+  "js/21-feedback.js",
+  "js/22-map.js",
+  "js/23-lab-rush.js",
+  "js/25-mastery.js",
+  "js/27-archive.js",
+  "js/28-finale.js",
+  "js/29-test-api.js",
+  "js/99-boot.js"
+ ]
+}

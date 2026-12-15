@@ -1,0 +1,32 @@
+{
+ "label": "after-dead-channel-2",
+ "file": "/workspace/sunbreaker-upgrade/repo/index.html",
+ "chrome": "headless",
+ "viewport": "1280x800",
+ "quality": "auto",
+ "startupLoadEventMs": 31,
+ "wallToLoadMs": 240,
+ "traversal": {
+  "median": 0.2,
+  "p95": 0.7,
+  "p99": 18.3,
+  "max": 27.5,
+  "n": 1200
+ },
+ "boss": {
+  "median": 0.3,
+  "p95": 0.8,
+  "p99": 23.8,
+  "max": 35.3,
+  "n": 1200
+ },
+ "restart": {
+  "median": 6.2,
+  "p95": 22.6,
+  "p99": 43,
+  "max": 43,
+  "n": 60
+ },
+ "heap": 9766,
+ "errors": []
+}

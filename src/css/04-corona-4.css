@@ -1,0 +1,31 @@
+
+:root{--glint:#b6fae8;--burn:#f9cc8c;--glass:#191927}
+main{padding-top:11px}header{align-items:center;margin-bottom:14px}
+.marquee{display:grid;grid-template-columns:1fr minmax(0,1.3fr) 1fr;align-items:center;gap:8px;padding:5px 10px;border-top:1px solid #544965;border-left:1px solid #453c55;border-right:1px solid #453c55;background:#252239;color:#d3c5df;border-radius:8px 8px 0 0;line-height:1;min-height:27px}
+.marquee span{font-family:system-ui,sans-serif;font-size:.56em;font-weight:800;letter-spacing:.085em;text-transform:uppercase;line-height:1.1}.marquee #signal-state{justify-self:end;color:var(--glint)}.marquee b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:center;font-size:.68em;color:#f3dfc5;font-weight:700}
+.screen{border-radius:0 0 8px 8px;border-width:1px;border-color:#544965}
+.screen .overlay{background:linear-gradient(104deg,#111120fc 1%,#181832ee 31%,#121a2c94 66%,#13182a45)}
+.splash h1{color:#ffe6bd;text-shadow:0 2px 13px #181026;font-style:normal;font-size:clamp(1.8rem,7.7vw,5.4rem)}
+.splash h2{color:#aaf3df;letter-spacing:.13em}
+.splash p{color:#efdfdf}.splash button{border-color:#ffe0aa}
+#help{line-height:1.52}.runbar{color:#dad0e9}
+button:focus-visible{outline:2px solid var(--glint);outline-offset:2px}
+.grid button:hover{filter:brightness(1.08)}
+.grid button[disabled]{opacity:.57}
+@media(max-width:460px){.marquee{padding:4px 6px;min-height:23px}.marquee span{font-size:.49em}.marquee b{font-size:.61em}.screen{border-radius:0 0 6px 6px}header{margin-bottom:8px}.runbar{line-height:1.35}}
+@media(orientation:landscape) and (max-height:550px) and (pointer:coarse){.marquee{min-height:16px;padding:1px 6px;width:min(100%,calc((100dvh - 178px)*1.7778));margin:auto}.screen{width:min(100%,calc((100dvh - 185px)*1.7778))}header{margin-bottom:2px}.runbar{display:none}}
+/* Keep the game, touch controls, status and stage board available in fullscreen. */
+#shell:fullscreen,#shell.expanded{--side:clamp(10px,3vw,40px);max-width:none;width:100%;height:100dvh;overflow:auto;overscroll-behavior:contain;padding:8px var(--side);background:radial-gradient(ellipse at 50% 0,#302039,#090e17 72%);scrollbar-width:thin}
+#shell.expanded{position:fixed;inset:0;z-index:50}
+body:has(#shell.expanded){overflow:hidden}
+#shell:fullscreen .screen,#shell:fullscreen .marquee,#shell.expanded .screen,#shell.expanded .marquee{width:min(100%,max(220px,calc((100dvh - var(--reserve,136px))*16/9)));margin-inline:auto}
+#shell:fullscreen .screen,#shell.expanded .screen{border-color:#5c637f}
+#shell:fullscreen:has(#touch:not([hidden])),#shell.expanded:has(#touch:not([hidden])){--reserve:205px}
+#shell:fullscreen:has(.runbar:not([hidden])),#shell.expanded:has(.runbar:not([hidden])){--reserve:177px}
+#shell:fullscreen:has(#touch:not([hidden])):has(.runbar:not([hidden])),#shell.expanded:has(#touch:not([hidden])):has(.runbar:not([hidden])){--reserve:226px}
+#shell:fullscreen header,#shell:fullscreen .hud,#shell:fullscreen .touch,#shell:fullscreen .runbar,#shell:fullscreen .note,#shell.expanded header,#shell.expanded .hud,#shell.expanded .touch,#shell.expanded .runbar,#shell.expanded .note{max-width:1300px;margin-inline:auto}
+#fullscreen{white-space:nowrap}
+#fullscreen[aria-pressed="true"]{border-color:#9aeedd;color:#d6fff6}
+@media (pointer:fine){#shell[data-playing="true"] #game{cursor:crosshair}}
+@media (max-height:550px) and (orientation:landscape) and (pointer:coarse){#shell:not(:fullscreen):not(.expanded) .screen,#shell:not(:fullscreen):not(.expanded) .marquee{width:min(100%,calc((100dvh - 194px)*1.7778))}}
+@media (max-height:550px) and (orientation:landscape){#shell:fullscreen:has(#touch:not([hidden])),#shell.expanded:has(#touch:not([hidden])),#shell:fullscreen:has(#touch:not([hidden])):has(.runbar:not([hidden])),#shell.expanded:has(#touch:not([hidden])):has(.runbar:not([hidden])){--reserve:164px}#shell:fullscreen header b,#shell.expanded header b{font-size:clamp(.75rem,1.7vw,1.22rem)}#shell:fullscreen #help,#shell.expanded #help{display:none}}
