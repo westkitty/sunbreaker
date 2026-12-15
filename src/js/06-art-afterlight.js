@@ -482,7 +482,7 @@ const finishTiles=new Map(), lightAtmos=new Map();
 const qualityValues=["auto","full","lite"];
 let frameWatch=0, loadScore=0, autoLite=false, fxLevel=1, finishedDrops=0;
 function qualityMode(){return qualityValues.includes(save.fx)?save.fx:"auto";}
-function isLite(){return reduced||qualityMode()==="lite"||qualityMode()==="auto"&&autoLite;}
+function isLite(){return reduced||S().lowStim||qualityMode()==="lite"||qualityMode()==="auto"&&autoLite;}
 function fxPrefs(){
  const b=$("graphics"), k=qualityMode();if(!b)return;
  b.textContent=k==="auto"?"Effects · Auto":k==="full"?"Effects · Full":"Effects · Light";

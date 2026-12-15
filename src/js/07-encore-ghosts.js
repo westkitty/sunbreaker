@@ -21,7 +21,7 @@ const SIGNAL_TELLS=[
  ["SIGNAL SWITCH","Hold a dash for the follow-up",19],
  ["BLACK SUN","Read the next borrowed attack",0]
 ];
-const enc={practice:false,mapPractice:false,ghosts:true,laps:new Map(),samples:[],damages:0,powers:0,sig:null,best:null,traceTimer:0,trail:[],cue:null,backupOpen:false,pointers:new Set(),returnMap:false};
+const enc={legacyLaps:new Map(),firstClear:false,practice:false,mapPractice:false,ghosts:true,laps:new Map(),samples:[],damages:0,powers:0,sig:null,best:null,traceTimer:0,trail:[],cue:null,backupOpen:false,pointers:new Set(),returnMap:false};
 const PACE_KEY="sunbreaker-encore-01", LIMIT=1500, STRIDE=6;
 const validId=i=>Number.isInteger(i)&&i>=0&&i<D.length;
 const intRange=(n,lo,hi)=>Number.isInteger(n)&&n>=lo&&n<=hi;
@@ -32,14 +32,14 @@ function decodeLap(record){
   if(Math.abs(text.length/4-Math.floor(record.ticks/STRIDE))>2)return null;
   let frames=[];
   for(let i=0;i<text.length;i+=4){const x=(text.charCodeAt(i)|text.charCodeAt(i+1)<<8)/4, y=text.charCodeAt(i+2)-30, f=text.charCodeAt(i+3);
-   if(x>2300||y<-30||y>225||f>7)return null;frames.push({x,y,f});}
+   if(x>4000||y<-30||y>225||f>7)return null;frames.push({x,y,f});}
   return {frames,ticks:record.ticks,data:record.data};
  }catch{return null;}
 }
 function encodeLap(a,ticks){
  let text="";
  for(const [x,y,f] of a){
-  let q=clamp(Math.round(x*4),0,9200);
+  let q=clamp(Math.round(x*4),0,16000);
   text+=String.fromCharCode(q&255,q>>8,clamp(Math.round(y)+30,0,255),f&7);
  }
  return {data:btoa(text),ticks};
@@ -50,16 +50,9 @@ function parseEnc(o){
   const k=i+":"+j,x=decodeLap(o[k]);if(x)next.set(k,x);
  }return next;
 }
-function loadEnc(){
- try{const o=JSON.parse(localStorage.getItem(PACE_KEY));if(o&&o.v===1){enc.ghosts=o.ghosts!==false;enc.laps=parseEnc(o.laps);}}catch{}
-}
 function exportLaps(){
  const all=[...enc.laps.entries()].sort((a,b)=>a[0].localeCompare(b[0]));return Object.fromEntries(all.map(([k,v])=>[k,{ticks:v.ticks,data:v.data}]));
 }
-function saveEnc(){
- try{const all=JSON.stringify({v:1,ghosts:enc.ghosts,laps:exportLaps()});if(all.length<370000)localStorage.setItem(PACE_KEY,all);}catch{}
-}
-function runKey(s){return s.id+":"+(save.assist?1:0);}
 function seconds(n){return (n/60).toFixed(2)+"s";}
 function resetTake(keep){
  if(!keep){enc.takeKey=runKey(d);enc.mixedAssist=false;enc.samples=[];enc.damages=0;enc.powers=0;enc.traceTimer=0;enc.best=null;}
@@ -69,67 +62,33 @@ function resetTake(keep){
  }
  if(keep&&deaths>0)enc.samples.length=0;
  enc.traceTimer=enc.practice||deaths?0:enc.traceTimer;
- $("runflag").textContent=enc.practice?"Rehearsal · progress unchanged":"Campaign";
- $("runsnap").textContent=enc.practice?"Practice begins at the boss gate.":enc.laps.has(runKey(d))?"Personal ghost ready.":"A clean clear records a pace ghost.";
+ $("runflag").textContent=RUN.kind==="rehearsal"?"Rehearsal · progress unchanged":RUN.kind==="campaign"?"Campaign":MODE_LABEL[RUN.kind]+(RUN.kind==="lab"||RUN.kind==="rush"?" · campaign unchanged":"");
+ $("runsnap").textContent=RUN.kind==="rehearsal"?"Practice begins at the boss gate.":RUN.kind==="lab"?"R resets. Pick powers and synergy demos below.":RUN.kind==="rush"?"Health and energy carry to the next round.":enc.laps.has(runKey(d))?"Personal ghost ready for this route.":"A clean clear records a pace ghost.";
  if(mode==="play")$("runbar").hidden=false;
 }
 function markRun(){
  if(enc.takeKey!==runKey(d)){enc.mixedAssist=true;enc.samples.length=0;}
+ if(RUN.kind!=="campaign"&&RUN.kind!=="blackout")return;
  if(enc.practice||enc.mixedAssist||deaths||enc.samples.length>=LIMIT||stageTime%STRIDE!==0)return;
  const f=(p.dir<0?1:0)|(p.dash?2:0)|(p.on?4:0);enc.samples.push([p.x,p.y,f]);
 }
 function bankRun(){
- if(enc.practice||enc.mixedAssist||enc.takeKey!==runKey(d))return;
+ if((RUN.kind!=="campaign"&&RUN.kind!=="blackout")||enc.practice||enc.mixedAssist||enc.takeKey!==runKey(d))return;
  const k=enc.takeKey, before=enc.laps.get(k);
  if(!deaths&&stageTime<LIMIT*STRIDE&&enc.samples.length>=2&&(!before||stageTime<before.ticks)){
   const snap=encodeLap(enc.samples,stageTime);const dec=decodeLap(snap);
   if(dec){enc.laps.set(k,dec);saveEnc();enc.best=before?{delta:before.ticks-stageTime}:{};}
  }
 }
-function stageEntry(id){enc.practice=enc.mapPractice;start(id);if(shell===document.fullscreenElement||expanded)shell.scrollTop=0;else scrollTo({top:0,behavior:"auto"});}
-function modeButtons(){
- const tab=$("runmode");if(!tab)return;
- tab.setAttribute("aria-pressed",String(enc.mapPractice));tab.textContent=enc.mapPractice?"Mode: Boss Rehearsal":"Mode: Campaign";
- const gh=$("ghostmode");gh.setAttribute("aria-pressed",String(enc.ghosts));gh.textContent="Pace Ghosts: "+(enc.ghosts?"On":"Off");
- $("modehint").textContent=enc.mapPractice?"Start at any available boss gate. Rehearsals don’t award powers, clear stages, or change times.":"Clear districts in any order. A no-retry clear saves your fastest route for the current Assist setting.";
-}
-function clearResult(){
- const fin=d.id===20;if(enc.practice){overlay("REHEARSED","PRACTICE ONLY",d.boss+" defeated. Campaign progress and records unchanged.",[["Run it again",()=>start(d.id)],["Stage select",showMap]]);return;}
- const n=fin?0:D.slice(0,20).find(x=>!save.clears[x.id])?.id??20;
- const pace=enc.best?(enc.best.delta?" · New ghost by "+seconds(enc.best.delta):" · Pace ghost saved"):"";
- const stats=seconds(stageTime)+" · "+deaths+" "+(deaths===1?"retry":"retries")+" · "+enc.damages+" hits taken · "+enc.powers+" power uses"+pace;
- overlay(fin?"DAWN RETURNS":"SIGNAL STOLEN",fin?"CAMPAIGN COMPLETE":d.power.toUpperCase(),stats,
- [[fin?"Stage select":"Next signal",fin?showMap:()=>{enc.practice=false;start(n)}],["Replay stage",()=>start(d.id)],["Intercept board",showMap]]);
- if(!fin){const pass=document.createElement("p");pass.className="result-detail";pass.textContent=d.desc;$("card").insertBefore(pass,$("card").querySelector("button"));}
-}
 function showBackup(){
  if(mode!=="map"||enc.backupOpen)return;
  enc.backupOpen=true;menuBackup();
-}
-function collectBackup(){
- const clears={},best={};
- for(let i=0;i<21;i++){if(save.clears[i])clears[i]=true;if(intRange(save.best[i],1,999999))best[i]=save.best[i];}
- return JSON.stringify({format:"Sunbreaker Backup",version:1,clears,best,power:save.power,laps:exportLaps()});
-}
-function mergeBackup(text){
- if(typeof text!=="string"||text.length>380000||text.length<20)return null;
- let o;try{o=JSON.parse(text)}catch{return null;}
- if(o?.format!=="Sunbreaker Backup"||o?.version!==1||!o.clears||!o.best||Array.isArray(o.clears)||Array.isArray(o.best))return null;
- const incoming=[];
- for(let i=0;i<=20;i++)if(o.clears[i]===true)incoming.push(i);
- if(incoming.includes(20)&&incoming.length<21)return null;
- const laps=parseEnc(o.laps);let count=0;
- for(const i of incoming){if(!save.clears[i])count++;save.clears[i]=true;
-   if(intRange(o.best[i],1,999999))save.best[i]=Math.min(save.best[i]||Infinity,o.best[i]);}
- for(const [k,lap] of laps){if(!save.clears[Number(k.split(":")[0])])continue;const current=enc.laps.get(k);if(!current||lap.ticks<current.ticks)enc.laps.set(k,lap);}
- if(validId(o.power)&&o.power<20&&save.clears[o.power]&&save.power<0)save.power=o.power;
- persist();saveEnc();return count;
 }
 function menuBackup(){
  const cover=$("cover"),card=$("card");cover.hidden=false;card.replaceChildren();card.style.display="contents";
  const box=document.createElement("section");box.className="loadout backup";
  const h=document.createElement("h2");h.textContent="Progress backup";
- const intro=document.createElement("p");intro.textContent="Download a backup before moving the game to another file or browser. Import only adds clears and faster records.";
+ const intro=document.createElement("p");intro.textContent="Download a backup before moving the game to another file or browser. It includes campaign, Blackout, Boss Rush, mastery records, ghosts and settings. Import only adds clears and faster records; an invalid file changes nothing.";
  const actions=document.createElement("div");actions.className="controls";
  const exportB=document.createElement("button"),importB=document.createElement("button"),back=document.createElement("button"), file=document.createElement("input"),echo=document.createElement("p");
  exportB.textContent="Download backup";importB.textContent="Import backup";back.textContent="Back";file.type="file";file.accept=".json,application/json";file.hidden=true;echo.setAttribute("role","status");
@@ -139,7 +98,7 @@ function menuBackup(){
  back.onclick=()=>{enc.backupOpen=false;showMap();}; actions.append(exportB,importB,back,file);box.append(h,intro,actions,echo);card.append(box);back.focus();
 }
 function trailPose(){
- const q=enc.laps.get(runKey(d));if(!enc.ghosts||!q||deaths||enc.practice||enc.mixedAssist||enc.takeKey!==runKey(d)||stageTime<STRIDE||stageTime>q.ticks)return null;
+ const q=enc.laps.get(runKey(d));if((RUN.kind!=="campaign"&&RUN.kind!=="blackout")||!enc.ghosts||!q||deaths||enc.practice||enc.mixedAssist||enc.takeKey!==runKey(d)||stageTime<STRIDE||stageTime>q.ticks)return null;
  const h=stageTime/STRIDE-1, i=Math.floor(h), f=q.frames[i];if(!f)return null;
  const n=q.frames[i+1]||f, z=h-i;
  return {x:f.x+(n.x-f.x)*z,y:f.y+(n.y-f.y)*z,f:f.f};
@@ -152,10 +111,6 @@ function drawPace(){
  traced(g,h,[x+1,y+12,x+1,y+7,x+3,y+4,x+8,y+4,x+11,y+6,x+10,y+12],.7);
  pix(g,x+(dir<0?2:7),y+7,3,1,h);pix(g,x+2,y-2,8,.75,dim);
  if(f.f&2){pix(g,x-dir*8,y+10,10,1,dim);pix(g,x-dir*13,y+9,8,.6,h);}g.restore();
-}
-function armTell(){
- const i=d.mode===20?[0,7,12,17,10,9,19][(boss.n+1)%7]:d.mode===19?[3,7,4,15,1][(boss.n+1)%5]:d.mode;
- enc.cue=SIGNAL_TELLS[i]||SIGNAL_TELLS[d.id];
 }
 function renderTell(){
  if(!boss.active||boss.hp<=0||boss.phase!=="warn"||!enc.cue)return;
@@ -192,3 +147,44 @@ function drawEncore(){
  }
 }
 
+
+/* ---- Dead Channel ghost storage (v2) and backups (v2). v1 ghosts stay in their own key. ---- */
+const PACE2_KEY="sunbreaker-ghosts-02",LAP2=/^(B\|)?[a-z0-9]{1,13}\|\d{1,2}:[01]$/;
+function runKey(s){return (RUN.kind==="blackout"?"B|":"")+(level?level.sig:"x")+"|"+s.id+":"+(save.assist?1:0);}
+function parseEnc2(o){const next=new Map();if(!o||typeof o!=="object"||Array.isArray(o))return next;let n=0;for(const k of Object.keys(o)){if(n>=200||!LAP2.test(k))continue;const x=decodeLap(o[k]);if(x){next.set(k,x);n++;}}return next;}
+function loadEnc(){
+ try{const o=JSON.parse(localStorage.getItem(PACE_KEY));if(o&&o.v===1){enc.ghosts=o.ghosts!==false;enc.legacyLaps=parseEnc(o.laps);}}catch{}
+ try{const o=JSON.parse(localStorage.getItem(PACE2_KEY));if(o&&o.v===2){enc.ghosts=o.ghosts!==false;enc.laps=parseEnc2(o.laps);}else enc.laps=new Map();}catch{enc.laps=new Map();}
+}
+function exportLaps2(){return Object.fromEntries([...enc.laps.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([k,v])=>[k,{ticks:v.ticks,data:v.data}]))}
+function exportLegacyLaps(){return Object.fromEntries([...enc.legacyLaps.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([k,v])=>[k,{ticks:v.ticks,data:v.data}]))}
+function saveEnc(){
+ try{const all=JSON.stringify({v:2,ghosts:enc.ghosts,laps:exportLaps2()});if(all.length<370000)localStorage.setItem(PACE2_KEY,all);}catch{}
+ try{if(enc.legacyLaps.size){const o=JSON.parse(localStorage.getItem(PACE_KEY))||{};const keep=JSON.stringify({v:1,ghosts:enc.ghosts,laps:o.laps||exportLegacyLaps()});localStorage.setItem(PACE_KEY,keep);}}catch{}
+}
+function collectBackup(){
+ const clears={},best={};
+ for(let i=0;i<21;i++){if(save.clears[i])clears[i]=true;if(intRange(save.best[i],1,999999))best[i]=save.best[i];}
+ return JSON.stringify({format:"Sunbreaker Backup",version:2,ruleset:RULESET,clears,best,power:RUN.stashPower!==undefined?RUN.stashPower:save.power,laps:exportLegacyLaps(),ghosts2:exportLaps2(),mastery:save.mastery,favorites:save.favorites,settings:save.settings,seen:save.seen,endings:save.endings,blackout:blackoutSave,rush:rushSave});
+}
+/* Validates everything first, then applies; an invalid backup changes nothing (atomic). */
+function mergeBackup(text){
+ if(typeof text!=="string"||text.length>380000||text.length<20)return null;
+ let o;try{o=JSON.parse(text)}catch{return null;}
+ if(o?.format!=="Sunbreaker Backup"||(o?.version!==1&&o?.version!==2)||!o.clears||!o.best||typeof o.clears!=="object"||typeof o.best!=="object"||Array.isArray(o.clears)||Array.isArray(o.best))return null;
+ const incoming=[];for(let i=0;i<=20;i++)if(o.clears[i]===true)incoming.push(i);
+ if(incoming.includes(20)&&incoming.length<21)return null;
+ const laps=parseEnc(o.laps),laps2=o.version===2?parseEnc2(o.ghosts2):new Map();
+ const mastery=o.version===2?cleanMastery(o.mastery):{},bo=o.version===2&&o.blackout?cleanBlackout(o.blackout):null,ru=o.version===2&&o.rush?cleanRush(o.rush):null;
+ if(o.version===2&&o.blackout&&o.blackout.clears&&o.blackout.clears[20]===true&&!(incoming.includes(20)||save.clears[20]))return null;
+ let count=0;
+ for(const i of incoming){if(!save.clears[i])count++;save.clears[i]=true;if(intRange(o.best[i],1,999999))save.best[i]=Math.min(save.best[i]||Infinity,o.best[i]);}
+ for(const [k,lap] of laps){if(!save.clears[Number(k.split(":")[0])])continue;const cur=enc.legacyLaps.get(k);if(!cur||lap.ticks<cur.ticks)enc.legacyLaps.set(k,lap);}
+ for(const [k,lap] of laps2){const cur=enc.laps.get(k);if(!cur||lap.ticks<cur.ticks)enc.laps.set(k,lap);}
+ for(const [k,r] of Object.entries(mastery)){const cur=save.mastery[k];if(!cur||r.ticks<cur.ticks)save.mastery[k]=r;}
+ if(bo){for(const i of Object.keys(bo.clears))blackoutSave.clears[i]=true;for(const [k,r] of Object.entries(bo.mastery)){const cur=blackoutSave.mastery[k];if(!cur||r.ticks<cur.ticks)blackoutSave.mastery[k]=r;}persistBlackout();}
+ if(ru){for(const [k,r] of Object.entries(ru.records)){const cur=rushSave.records[k];if(!cur||r.ticks<cur.ticks)rushSave.records[k]=r;}persistRush();}
+ if(o.version===2){if(Array.isArray(o.favorites)&&save.favorites.every(x=>x===null))save.favorites=cleanFavorites(o.favorites);if(o.seen&&o.seen.syn&&typeof o.seen.syn==="object"){save.seen.syn=save.seen.syn||{};for(const s0 of SYNERGIES)if(o.seen.syn[s0.id]===true)save.seen.syn[s0.id]=true;}if(intRange(o.endings,0,99999))save.endings=Math.max(save.endings||0,o.endings);}
+ if(validId(o.power)&&o.power<20&&save.clears[o.power]&&save.power<0)save.power=o.power;
+ persist();saveEnc();sigCache.clear();return count;
+}

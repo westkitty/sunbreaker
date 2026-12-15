@@ -3,7 +3,7 @@ const W=384,H=216, floor=188; const reduced=matchMedia("(prefers-reduced-motion:
 const saveKey="sunbreaker-dead-channel-01";
 let save={clears:{},best:{},audio:false,assist:false,power:-1};
 try{const s=JSON.parse(localStorage.getItem(saveKey));if(s&&typeof s==="object"){save={...save,...s,clears:{...s.clears},best:{...s.best}};}}catch{}
-function persist(){try{localStorage.setItem(saveKey,JSON.stringify(save))}catch{}}
+function persist(){try{const out=RUN.stashPower!==undefined?{...save,power:RUN.stashPower}:save;localStorage.setItem(saveKey,JSON.stringify(out))}catch{storageOK=false}}
 const total=()=>D.slice(0,20).filter(d=>save.clears[d.id]).length;
 const available=()=>[-1,...D.slice(0,20).filter(d=>save.clears[d.id]).map(d=>d.id)];
 let mode="title", level, p, boss, d=D[0], running=true, stageTime=0, deaths=0, kills=0, tick=0, cam=0, frame=0, ending=0, flash=0, shake=0, checkpoint=0;
