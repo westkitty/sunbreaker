@@ -29,7 +29,7 @@ function labTick(){
  for(const f of foes){if(f.family==="D"||f.family==="B"){if(f.hp<=0){f.respawn=(f.respawn||0)+1;if(f.respawn>=90){f.hp=f.maxHp;f.respawn=0;f.shieldUp=false;particle(f.x+7,f.y+8,"#bff8ff",6);}}}
   if(f.family==="E"&&f.hp>0){f.hp=99;if(f.t%90===0&&Math.abs(p.x-f.x)<260)orb(f.x,f.y+6,sign(p.x-f.x)*1.3,0,{ttl:200,kind:"foe"});}}
 }
-function labHit(s){if(!labState.active||!s||!Number.isInteger(s.id))return;labGoals.hits[s.id]=(labGoals.hits[s.id]||0)+1;if(labGoals.hits[s.id]===5)label("PRACTICE GOAL · 5 HITS WITH "+D[s.id].power.toUpperCase(),p.x+30,p.y-26,"#bff8ff",70);labPanelStatus();}
+function labHit(s){if(!labState.active||!s||!Number.isInteger(s.id))return;labGoals.hits[s.id]=(labGoals.hits[s.id]||0)+1;if(labGoals.hits[s.id]===5)label("PRACTICE GOAL · 5 HITS WITH "+(D[s.id]?D[s.id].power:"Pulse").toUpperCase(),p.x+30,p.y-26,"#bff8ff",70);labPanelStatus();}
 function labSynergy(id){labGoals.syn[id]=true;labPanelStatus();}
 function labPanel(){
  const box=$("labpanel");box.hidden=false;box.replaceChildren();

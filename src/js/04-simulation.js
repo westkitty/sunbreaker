@@ -29,7 +29,7 @@ function cast(forceId=save.power){
  const id=forceId;if(id<0){fire(false);return}let follow=Boolean(p.quick&&id!==19&&p.chainFrom!==id);const cost=follow?0:18;if(p.en+1e-6<cost){label("POWER LOW",p.x,p.y-12);return}
  if(id===3&&!p.swing){let choices=level.props.filter(q=>Math.abs(q.x-p.x)<125&&q.y<p.y-7);if(!choices.length){label("GET CLOSER TO A HOOK",p.x+38,p.y-18);return}}
  if(id===15&&!p.rail&&!level.props.some(q=>Math.abs(q.x-p.x)<105)){label("GET CLOSER TO A RAIL",p.x+39,p.y-18);return}
- if(id===12&&!p.grab&&!events.some(e=>e.type==="debris"&&Math.abs(e.x-p.x)<130)&&![...foes,...(boss.active?[boss]:[])].some(e=>e.hp>0&&dist(e.x,e.y,p.x,p.y)<115)){label("NO TARGET IN RANGE",p.x+38,p.y-18);return}
+ if(id===12&&!p.grab&&!constructs.some(c=>c.kind==="husk"&&dist(c.x,c.y,p.x,p.y)<100)&&!events.some(e=>e.type==="debris"&&Math.abs(e.x-p.x)<130)&&![...foes,...(boss.active?[boss]:[])].some(e=>e.hp>0&&dist(e.x,e.y,p.x,p.y)<115)){label("NO TARGET IN RANGE",p.x+38,p.y-18);return}
  synergyPre(id);if(id===2&&p.energy<12){label("DASH TO STORE MOMENTUM",p.x+49,p.y-19);return}
  if(id===19&&p.swap&&powersFor().length<3)return;
  emitFx(id,p.x+8,p.y+8,p.dir);enc.powers++;p.en-=cost;powerLock=follow?0:17; if(p.swap&&id!==19)p.swap=0;p.quick=0;p.chainFrom=null;let x=p.x+p.w/2,y=p.y+9,s=p.dir;

@@ -1,0 +1,13 @@
+(()=>{window.loop=function(){requestAnimationFrame(window.loop)};for(let i=0;i<21;i++)save.clears[i]=true;labEnter(0);for(let i=0;i<30;i++)step();
+const out={};const prep=()=>{p.en=100;p.energy=100;powerLock=0;synCool=0;p.inv=99;};
+const run=(id,fn)=>{try{labGoals.syn={};prep();fn();for(let i=0;i<40&&!labGoals.syn[id];i++){p.inv=99;step();}out[id]=!!labGoals.syn[id];}catch(e){out[id]="ERR "+String(e).slice(0,120)}; constructs.length=0;p.swing=null;p.rail=null;p.tag=null;p.caught=null;p.grab=null;p.after=0;p.phase=0;p.drill=0;p.slam=0;for(let i=0;i<50;i++)step();};
+run("resonant",()=>{cast(0);for(let i=0;i<20;i++)step();prep();cast(7);});
+run("ricochet",()=>{cast(13);prep();cast(1);});
+run("shatter",()=>{cast(14);const ice=constructs.find(c=>c.kind==="ice");prep();p.x=ice.x+ice.w/2-p.w/2;p.y=ice.y-60;p.vy=0;p.on=false;cast(4);});
+run("pendulum",()=>{p.swing={x:p.x,y:p.y-60,len:60,a:0,va:0};cast(9);});
+run("railgun",()=>{p.rail={x:p.x,y:p.y};cast(2);});
+run("firecatch",()=>{cast(8);for(let i=0;i<3;i++)step();prep();p.caught=1;cast(18);});
+run("inksurge",()=>{cast(5);for(let i=0;i<3;i++)step();prep();p.phase=10;cast(16);});
+run("freezetag",()=>{const f=foes.find(f=>f.hp>0)||boss;p.tag=f;cast(14);});
+run("huskbomb",()=>{cast(11);for(let i=0;i<3;i++)step();prep();cast(12);prep();cast(12);});
+return out;})()

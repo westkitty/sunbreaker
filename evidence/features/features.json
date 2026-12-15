@@ -51,7 +51,7 @@
    }
   },
   {
-   "name": "P02 restoration graph: clears change later districts' geometry or calm hazards",
+   "name": "P03 restoration graph: clears change later districts' geometry or calm hazards",
    "ok": true,
    "detail": {
     "ok": true,
@@ -81,7 +81,7 @@
    }
   },
   {
-   "name": "P03 enemy families: 10 families defined, each used by at least one district",
+   "name": "P09 enemy families: 10 families defined, each used by at least one district",
    "ok": true,
    "detail": {
     "ok": true,
@@ -115,7 +115,7 @@
    }
   },
   {
-   "name": "P04 bosses: every boss has >=2 phases, finale has 4",
+   "name": "P02 bosses: every boss has >=2 phases, finale has 4",
    "ok": true,
    "detail": {
     "ok": true,
@@ -145,25 +145,43 @@
    }
   },
   {
-   "name": "P05 synergies: 9 defined with distinct pairs",
+   "name": "P04 synergies: all 9 recipes fire through real cast() in the Laboratory",
    "ok": true,
    "detail": {
     "ok": true,
-    "ks": [
-     "0",
-     "1",
-     "2",
-     "3",
-     "4",
-     "5",
-     "6",
-     "7",
-     "8"
-    ]
+    "out": {
+     "resonant": true,
+     "ricochet": true,
+     "shatter": true,
+     "pendulum": true,
+     "railgun": true,
+     "firecatch": true,
+     "inksurge": true,
+     "freezetag": true,
+     "huskbomb": true
+    },
+    "note": "pendulum/railgun seed the swing/rail state directly; the rest use real casts"
    }
   },
   {
-   "name": "P06/P07 power wheel pauses the sim and favourites persist",
+   "name": "P06/P02 arenas transform on phase shifts; every boss stays damageable after each shift",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "bad": [],
+    "summary": "0:collapse 1:blink 2:conveyor 3:gravity 4:crusher 5:flood 6:platforms 7:blink 8:lanes 9:gravity 10:flood 11:platforms 12:debris 13:blink 14:ice 15:rails 16:collapse 17:wind 18:conveyor 19:lanes+crusher 20:flood+gravity+dawn"
+   }
+  },
+  {
+   "name": "P07 mastery routes: each district has one and its reward can be collected",
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "bad": []
+   }
+  },
+  {
+   "name": "P05 power wheel pauses the sim and favourites persist",
    "ok": true,
    "detail": {
     "ok": true,
@@ -175,7 +193,7 @@
    }
   },
   {
-   "name": "P07 gamepad mock: A jumps, digital right moves",
+   "name": "P12 gamepad mock: A jumps, digital right moves",
    "ok": true,
    "detail": {
     "ok": true,
@@ -184,7 +202,7 @@
    }
   },
   {
-   "name": "P08 settings dialog renders and persists a change",
+   "name": "P18 settings dialog renders and persists a change",
    "ok": true,
    "detail": {
     "ok": true,
@@ -192,14 +210,14 @@
    }
   },
   {
-   "name": "P08 low-stimulation mode forces lite rendering",
+   "name": "P18 low-stimulation mode forces lite rendering",
    "ok": true,
    "detail": {
     "ok": true
    }
   },
   {
-   "name": "P09 music: 21 district themes, score runs in every district without errors",
+   "name": "P14 music: 21 district themes, score runs in every district without errors",
    "ok": true,
    "detail": {
     "ok": true,
@@ -208,7 +226,7 @@
    }
   },
   {
-   "name": "P10 campaign clear records rank, splits and mastery",
+   "name": "P16 campaign clear records rank, splits and mastery",
    "ok": true,
    "detail": {
     "ok": true,
@@ -219,16 +237,16 @@
    }
   },
   {
-   "name": "P11 rehearsal clears do not touch campaign progress",
+   "name": "P03 rehearsal clears do not touch campaign progress",
    "ok": true,
    "detail": {
     "ok": true,
-    "before": "{\"0\":true,\"1\":true,\"2\":true,\"3\":true,\"4\":true,\"5\":true,\"6\":true,\"7\":true,\"8\":true,\"10\":true,\"11\":true,\"12\":true,\"13\":true,\"14\":true,\"15\":true,\"16\":true,\"17\":true,\"18\":true,\"19\":true}",
-    "after": "{\"0\":true,\"1\":true,\"2\":true,\"3\":true,\"4\":true,\"5\":true,\"6\":true,\"7\":true,\"8\":true,\"10\":true,\"11\":true,\"12\":true,\"13\":true,\"14\":true,\"15\":true,\"16\":true,\"17\":true,\"18\":true,\"19\":true}"
+    "before": "{\"0\":true,\"1\":true,\"2\":true,\"3\":true,\"4\":true,\"5\":true,\"6\":true,\"7\":true,\"8\":true,\"10\":true,\"11\":true,\"12\":true,\"13\":true,\"14\":true,\"15\":true,\"16\":true,\"17\":true,\"18\":true,\"19\":true,\"20\":true}",
+    "after": "{\"0\":true,\"1\":true,\"2\":true,\"3\":true,\"4\":true,\"5\":true,\"6\":true,\"7\":true,\"8\":true,\"10\":true,\"11\":true,\"12\":true,\"13\":true,\"14\":true,\"15\":true,\"16\":true,\"17\":true,\"18\":true,\"19\":true,\"20\":true}"
    }
   },
   {
-   "name": "P12 Signal Laboratory: enter, reset, exit; campaign save untouched",
+   "name": "P08 Signal Laboratory: enter, reset, exit; campaign save untouched",
    "ok": true,
    "detail": {
     "ok": true,
@@ -240,7 +258,7 @@
    }
   },
   {
-   "name": "P13 Boss Rush: 3-round run completes and stores a record separately",
+   "name": "P15 Boss Rush: 3-round run completes and stores a record separately",
    "ok": true,
    "detail": {
     "ok": true,
@@ -254,7 +272,7 @@
    }
   },
   {
-   "name": "P14 Blackout: unlocked by finale, remixed signatures, separate save",
+   "name": "P17 Blackout: unlocked by finale, remixed signatures, separate save",
    "ok": true,
    "detail": {
     "ok": true,
@@ -265,7 +283,7 @@
    }
   },
   {
-   "name": "P15 regional map: 21 nodes, selected district draws its restoration links, inspector",
+   "name": "P10 regional map: 21 nodes, selected district draws its restoration links, inspector",
    "ok": true,
    "detail": {
     "ok": true,
@@ -275,7 +293,7 @@
    }
   },
   {
-   "name": "P16 archive: 7 tabs and unlocked entries",
+   "name": "P19 archive: 7 tabs and unlocked entries",
    "ok": true,
    "detail": {
     "ok": true,
@@ -284,7 +302,7 @@
    }
   },
   {
-   "name": "P17 finale: 4-stage boss, ending sequence reachable",
+   "name": "P11 finale: 4-stage boss, ending sequence reachable",
    "ok": true,
    "detail": {
     "ok": true,
@@ -293,7 +311,7 @@
    }
   },
   {
-   "name": "P18 feedback: hit/crit/defeat/hurt bursts emitted",
+   "name": "P13 feedback: hit/crit/defeat/hurt bursts emitted",
    "ok": true,
    "detail": {
     "ok": true,
@@ -301,7 +319,7 @@
    }
   },
   {
-   "name": "P19 progress backup v2 round-trips and rejects junk without changes",
+   "name": "P20 progress backup v2 round-trips and rejects junk without changes",
    "ok": true,
    "detail": {
     "ok": true,
@@ -334,7 +352,7 @@
    "detail": []
   },
   {
-   "name": "P08 mobile 390x844: no horizontal overflow; touch controls >=44px incl. Wheel",
+   "name": "P18 mobile 390x844: no horizontal overflow; touch controls >=44px incl. Wheel",
    "ok": true,
    "detail": {
     "ok": true,
